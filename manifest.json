@@ -1,0 +1,17 @@
+{
+  "name": "变声台 · RVC Voice Studio",
+  "short_name": "变声台",
+  "description": "本地 GPU 实时 AI 变声控制台，支持防键盘降噪、去鼻音与无畏契约静音省卡。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111216",
+  "theme_color": "#d97757",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
