@@ -53,7 +53,7 @@
     html.setAttribute("data-theme", theme);
     try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* ignore */ }
     const meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0c0d10" : "#f4f2ec");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#171716" : "#faf9f5");
   }
 
   function initTheme() {
@@ -946,7 +946,7 @@
       $("#demo-banner").hidden = true;
       $("#shutdown-btn").hidden = false;
       document.documentElement.dataset.mode = "live";
-      $("#conn-meta").textContent = hit.remote ? "已直连本机 7898 · Liquid Glass" : "RVC v2 · 0.6 Liquid Glass";
+      $("#conn-meta").textContent = hit.remote ? "已连本机引擎" : "Voice Studio";
       document.title = "变声台 · RVC Voice Studio";
       buildPresets();
       applySettings(state.boot.settings || {}, state.boot.engine || {});
