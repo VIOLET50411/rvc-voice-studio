@@ -15,6 +15,12 @@ import webbrowser
 
 SERVER_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = os.path.dirname(SERVER_DIR)
+if sys.stdout is None or sys.stderr is None:
+    _log_fh = open(os.path.join(ROOT_DIR, "server.log"), "a", encoding="utf-8", buffering=1)
+    if sys.stdout is None:
+        sys.stdout = _log_fh
+    if sys.stderr is None:
+        sys.stderr = _log_fh
 RVC_ROOT = os.environ.get("RVC_ROOT", r"E:\RVC\RVC-WebUI")
 if RVC_ROOT not in sys.path:
     sys.path.insert(0, RVC_ROOT)
@@ -143,6 +149,8 @@ async def cors_and_pna_middleware(request: Request, call_next):
         return Response(status_code=204, headers=headers)
 
     response = await call_next(request)
+    if request.url.path in ("/", "/index.html", "/style.css", "/app.js", "/manifest.json"):
+        response.headers["Cache-Control"] = "no-cache, must-revalidate"
     if allowed:
         response.headers["Access-Control-Allow-Origin"] = origin
         response.headers["Vary"] = "Origin"

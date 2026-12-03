@@ -53,7 +53,7 @@
     html.setAttribute("data-theme", theme);
     try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* ignore */ }
     const meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#171716" : "#faf9f5");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#f5f5f7");
   }
 
   function initTheme() {

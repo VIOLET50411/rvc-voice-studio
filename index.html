@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf9f5">
+<meta name="theme-color" content="#f5f5f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>变声台 · RVC Voice Studio</title>
-<meta name="description" content="本地 GPU 实时 AI 变声控制台：Apple 液态玻璃界面、防键盘降噪、去鼻音、无畏契约静音省卡与 GitHub.io 直连。">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>变声台 · Voice Studio</title>
+<meta name="description" content="本地 GPU 实时 AI 变声控制台">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261203e">
 </head>
 <body>
 
@@ -28,17 +31,11 @@
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </svg>
 
-<div class="demo-banner" id="demo-banner" hidden>
-  <span class="demo-dot"></span>
-  <span id="demo-text">未检测到本地引擎（127.0.0.1:7898）· 先双击桌面「一键打瓦变声」或「RVC变声台」，本页会自动直连</span>
-  <button class="demo-reconnect" id="reconnect-btn" type="button">重新连接</button>
-  <a href="https://github.com/VIOLET50411/rvc-voice-studio#本地运行" class="demo-link" target="_blank" rel="noopener">帮助</a>
-</div>
-
+<div class="topbar-wrap">
 <header class="topbar">
   <div class="brand">
     <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="M6.6 18.4V6.2h5.6a3.4 3.4 0 0 1 0 6.8H9.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M13.2 13.4 17.6 18.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M5.5 10v4M9 7.5v9M12.5 4.8v14.4M16 8.2v7.6M19.5 10.2v3.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
     </span>
     <span class="brand-name">变声台</span>
     <span class="brand-meta mono" id="conn-meta">Voice Studio</span>
@@ -46,18 +43,26 @@
   <div class="top-actions">
     <span class="gpu-chip mono" id="gpu-chip" title="推理设备">检测中</span>
     <span class="state-pill" id="state-pill"><i></i><span id="state-text">未启动</span></span>
-    <button class="icon-btn" id="theme-btn" aria-label="切换深浅色" title="切换深浅色">
+    <button class="icon-btn" id="theme-btn" aria-label="切换深浅色" title="切换深浅色" type="button">
       <svg class="ico-sun"><use href="#i-sun"/></svg>
       <svg class="ico-moon"><use href="#i-moon"/></svg>
     </button>
-    <button class="icon-btn" id="help-btn" aria-label="帮助" title="打瓦接线与排错">
+    <button class="icon-btn" id="help-btn" aria-label="帮助" title="打瓦接线与排错" type="button">
       <svg><use href="#i-help"/></svg>
     </button>
-    <button class="icon-btn danger" id="shutdown-btn" aria-label="退出后台服务" title="彻底停止并退出本地后台引擎" hidden>
+    <button class="icon-btn danger" id="shutdown-btn" aria-label="退出后台服务" title="彻底停止并退出本地后台引擎" type="button" hidden>
       <svg><use href="#i-power"/></svg>
     </button>
   </div>
 </header>
+</div>
+
+<div class="demo-banner" id="demo-banner" hidden>
+  <span class="demo-dot"></span>
+  <span id="demo-text">未检测到本地引擎 · 请双击桌面「打开变声台」，本页会自动直连</span>
+  <button class="demo-reconnect" id="reconnect-btn" type="button">重新连接</button>
+  <a href="https://github.com/VIOLET50411/rvc-voice-studio#本地运行" class="demo-link" target="_blank" rel="noopener">帮助</a>
+</div>
 
 <main class="page" id="page">
   <div class="workspace">
@@ -373,6 +378,6 @@
 </aside>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
-<script src="app.js"></script>
+<script src="app.js?v=20261203c"></script>
 </body>
 </html>
