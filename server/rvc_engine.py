@@ -412,9 +412,9 @@ class Engine:
                 low = d.lower()
                 if "cable output" in low or "stereo mix" in low or "立体声混音" in low:
                     continue
+                # NVIDIA Broadcast 在未配置音源时会输出纯 0 死信号，自动匹配时跳过，优先选真实物理麦
                 if "nvidia broadcast" in low:
-                    mic = d
-                    break
+                    continue
                 if not mic:
                     mic = d
             if not mic and devs["inputs"]:
@@ -1102,7 +1102,7 @@ class Engine:
             self.output_buffer[-self.block_frame :] = infer_wav[-self.block_frame :]
             infer_wav = self.tg(infer_wav.unsqueeze(0), self.output_buffer.unsqueeze(0)).squeeze(0)
 
-        # 6) 纯 GPU 响度包络混合（零 CPU<->GPU 往返同步，rms_mix_rate 越小越贴合原声强弱起伏）
+        # 6) 纯 GPU 响度包络混合（带底噪扩展保护，彻底杜绝微弱底噪触发 HuBERT 幻觉乱码声）
         if p["rms_mix_rate"] < 1 and self.function == "vc":
             ref_wav = (
                 self.input_wav_denoise[self.extra_frame :]
@@ -1113,7 +1113,9 @@ class Engine:
             rms1 = _gpu_rms_envelope(ref_wav[:n_out], 4 * zc, zc, n_out)
             rms2 = torch.clamp(_gpu_rms_envelope(infer_wav, 4 * zc, zc, n_out), min=1e-3)
             rms_gain = torch.clamp(torch.pow(rms1 / rms2, 1.0 - p["rms_mix_rate"]), max=2.2)
-            infer_wav *= rms_gain
+            # 当原声包络低于 -58 dBFS (0.0012) 时平滑压零，防止微弱电流/底噪被合成器胡乱拼成外星语
+            quiet_scale = torch.clamp(rms1 / 0.0012, min=0.0, max=1.0)
+            infer_wav *= rms_gain * (quiet_scale * quiet_scale)
 
         # 7) SOLA 相位对齐拼接
         conv_input = infer_wav[None, None, : self.sola_buffer_frame + self.sola_search_frame]
@@ -1144,8 +1146,8 @@ class Engine:
         elif abs(gain_db) > 0.01:
             out_mono = np.clip(out_mono * float(10.0 ** (gain_db / 20.0)), -1.0, 1.0)
 
-        # 门持续关闭超过 2 个块（~480ms）后彻底静音，杜绝任何 HiFiGAN 底噪泄漏
-        if self._silent_blocks >= 3 and self.voice_gate is not None and self.voice_gate.gain < 1e-4:
+        # 门关闭后（>=2 块）立即静音，杜绝任何底噪或尾段幻觉音泄漏
+        if self._silent_blocks >= 2 and self.voice_gate is not None and self.voice_gate.gain < 1e-4:
             out_mono = np.zeros_like(out_mono)
 
         ch = getattr(self, "_channels", 1)
